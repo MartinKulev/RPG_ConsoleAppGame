@@ -13,6 +13,11 @@ namespace RPG_Console_App_Game.Data
         public DbSet<Mage> Mages { get; set; }
 
         
+        static GameDBContext()
+        {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+        }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             string jsonFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "GitSecrets.json");
@@ -20,7 +25,7 @@ namespace RPG_Console_App_Game.Data
             JsonElement root = JsonDocument.Parse(json).RootElement;
 
             string? connectionString = root.GetProperty("ConnectionStrings").GetProperty("RPG_ConsoleAppGame").GetString();
-            optionsBuilder.UseMySQL(connectionString);
+            optionsBuilder.UseNpgsql(connectionString);
             base.OnConfiguring(optionsBuilder);
         }
     }

@@ -4,61 +4,65 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using RPG_Console_App_Game.Data;
 
 #nullable disable
 
-namespace RPG_Console_App_Game.Migrations
+namespace RPG_Console_App_Game.Data.Migrations
 {
     [DbContext(typeof(GameDBContext))]
-    [Migration("20240613200707_Initial")]
-    partial class Initial
+    [Migration("20261127210706_InitialPostgres")]
+    partial class InitialPostgres
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.6")
-                .HasAnnotation("Relational:MaxIdentifierLength", 64);
+                .HasAnnotation("ProductVersion", "8.0.11")
+                .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("RPG_Console_App_Game.Data.Entities.Archer", b =>
                 {
-                    b.Property<string>("ID")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
 
                     b.Property<int>("AgilityPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Damage")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Health")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("IntelligencePoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Mana")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Race")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("text");
 
                     b.Property<int>("Range")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("StrengthPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    b.Property<string>("Symbol")
-                        .IsRequired()
-                        .HasColumnType("varchar(1)");
+                    b.Property<char>("Symbol")
+                        .HasColumnType("character(1)");
 
                     b.Property<DateTime>("TimeOfCreation")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("ID");
 
@@ -67,41 +71,42 @@ namespace RPG_Console_App_Game.Migrations
 
             modelBuilder.Entity("RPG_Console_App_Game.Data.Entities.Mage", b =>
                 {
-                    b.Property<string>("ID")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
 
                     b.Property<int>("AgilityPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Damage")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Health")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("IntelligencePoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Mana")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Race")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("text");
 
                     b.Property<int>("Range")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("StrengthPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    b.Property<string>("Symbol")
-                        .IsRequired()
-                        .HasColumnType("varchar(1)");
+                    b.Property<char>("Symbol")
+                        .HasColumnType("character(1)");
 
                     b.Property<DateTime>("TimeOfCreation")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("ID");
 
@@ -110,41 +115,42 @@ namespace RPG_Console_App_Game.Migrations
 
             modelBuilder.Entity("RPG_Console_App_Game.Data.Entities.Warrior", b =>
                 {
-                    b.Property<string>("ID")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("varchar(255)");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("ID"));
 
                     b.Property<int>("AgilityPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Damage")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Health")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("IntelligencePoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("Mana")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Race")
                         .IsRequired()
-                        .HasColumnType("longtext");
+                        .HasColumnType("text");
 
                     b.Property<int>("Range")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
                     b.Property<int>("StrengthPoints")
-                        .HasColumnType("int");
+                        .HasColumnType("integer");
 
-                    b.Property<string>("Symbol")
-                        .IsRequired()
-                        .HasColumnType("varchar(1)");
+                    b.Property<char>("Symbol")
+                        .HasColumnType("character(1)");
 
                     b.Property<DateTime>("TimeOfCreation")
-                        .HasColumnType("datetime(6)");
+                        .HasColumnType("timestamp without time zone");
 
                     b.HasKey("ID");
 
